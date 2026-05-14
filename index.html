@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>秘境夺金手游来袭</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+
+    /* 整体容器：最大宽度模拟手机竖屏，居中展示 */
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      height: 100vh; /* fallback */
+      margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── 顶部导航栏 ── */
+    .nav-bar {
+      flex-shrink: 0;
+      background: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    /* ── 发行者信息栏 ── */
+    .publisher-bar {
+      flex-shrink: 0;
+      background: #f5f5f5;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    /* ── 游戏信息栏 ── */
+    .game-bar {
+      flex-shrink: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .game-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .game-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    .game-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .game-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .game-desc {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .btn-header-download {
+      flex-shrink: 0;
+      background: #FFB800;
+      color: #1a1a1a;
+      border: none;
+      border-radius: 22px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: default;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── KV 主体区域 ── */
+    .kv-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .kv-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* KV 下半段渐变遮罩，让文字更易读 */
+    .kv-gradient {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 35%,
+        rgba(0, 0, 0, 0.55) 65%,
+        rgba(0, 0, 0, 0.75) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* ── 主标题文案 ── */
+    .kv-text {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 0;
+      right: 0;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .main-title {
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 900;
+      color: #E8C44A;
+      text-shadow:
+        /* 古金属光晕 */
+        0 0 18px rgba(230, 150, 20, 0.85),
+        0 0 40px rgba(180, 80,  10, 0.50),
+        0 0 70px rgba(140, 40,   0, 0.25),
+        /* 轮廓深度 */
+        0 2px 3px rgba(0, 0, 0, 1),
+        0 4px 10px rgba(0, 0, 0, 0.9);
+      letter-spacing: 3px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    /* 装饰分隔线 */
+    .title-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px auto 12px;
+      color: rgba(190, 155, 55, 0.65);
+      font-size: 11px;
+      letter-spacing: 5px;
+    }
+
+    .title-divider::before,
+    .title-divider::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(200, 160, 50, 0.7),
+        transparent
+      );
+    }
+
+    .sub-title {
+      font-size: clamp(15px, 4.2vw, 20px);
+      font-weight: 500;
+      color: #C2CED6;
+      text-shadow:
+        /* 冷钢蓝光 */
+        0 0 12px rgba(140, 190, 240, 0.25),
+        0 2px 8px rgba(0, 0, 0, 0.95),
+        0 1px 3px rgba(0, 0, 0, 0.8);
+      letter-spacing: 2px;
+    }
+
+    /* ── 底部按钮发光动画 ── */
+    @keyframes runeGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1px rgba(175, 142, 48, 0.45),
+          0 0 14px rgba(200, 155, 40, 0.40),
+          0 0 30px rgba(160, 110, 20, 0.18),
+          inset 0 1px 0 rgba(255, 220, 100, 0.07),
+          0 6px 24px rgba(0, 0, 0, 0.75);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1px rgba(220, 190, 80, 0.75),
+          0 0 22px rgba(220, 175, 55, 0.65),
+          0 0 50px rgba(200, 140, 30, 0.32),
+          inset 0 1px 0 rgba(255, 235, 130, 0.14),
+          0 6px 24px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    /* ── 底部下载按钮 ── */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: max(50px, env(safe-area-inset-bottom, 50px));
+      padding-top: 16px;
+    }
+
+    .btn-bottom-download {
+      /* 暗铁底色 */
+      background: linear-gradient(
+        180deg,
+        rgba(58, 46, 18, 0.97) 0%,
+        rgba(28, 22, 8,  0.99) 100%
+      );
+      color: #C8A830;
+      /* 双层边框：外层深锈 + CSS outline 内衬 */
+      border: 1px solid rgba(185, 150, 52, 0.65);
+      outline: 1px solid rgba(90, 72, 20, 0.5);
+      outline-offset: 2px;
+      border-radius: 8px;
+      padding: 15px 0;
+      width: 75%;
+      max-width: 280px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: default;
+      letter-spacing: 4px;
+      position: relative;
+      animation: runeGlow 2.6s ease-in-out infinite;
+    }
+
+    /* 按钮四角装饰锚点 */
+    .btn-bottom-download::before,
+    .btn-bottom-download::after {
+      content: '◆';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 9px;
+      color: rgba(200, 168, 48, 0.7);
+      line-height: 1;
+    }
+    .btn-bottom-download::before { left: 18px; }
+    .btn-bottom-download::after  { right: 18px; }
+
+    .bottom-arrow {
+      margin-top: 10px;
+      color: rgba(190, 155, 55, 0.55);
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- 顶部导航栏 -->
+    <div class="nav-bar">秘境夺金手游来袭</div>
+
+    <!-- 发行者信息栏 -->
+    <div class="publisher-bar">
+      发行者：上海冬瑞信息技术有限公司&emsp;应用名：秘境夺金
+    </div>
+
+    <!-- 游戏信息栏 -->
+    <div class="game-bar">
+      <div class="game-left">
+        <div class="game-icon">
+          <img src="icon.png" alt="秘境夺金图标">
+        </div>
+        <div class="game-meta">
+          <span class="game-name">秘境夺金</span>
+          <span class="game-desc">英雄探索撤离手游</span>
+        </div>
+      </div>
+      <button class="btn-header-download">立即下载</button>
+    </div>
+
+    <!-- KV 主体 -->
+    <div class="kv-area">
+      <img class="kv-img" src="KV.png" alt="秘境夺金">
+      <div class="kv-gradient"></div>
+
+      <!-- 主标题文案 -->
+      <div class="kv-text">
+        <div class="main-title">英雄探索撤离手游</div>
+        <div class="title-divider">✦</div>
+        <div class="sub-title">搜打撤 就要玩近战</div>
+      </div>
+
+      <!-- 底部下载按钮 -->
+      <div class="bottom-bar">
+        <button class="btn-bottom-download">立即下载</button>
+        <div class="bottom-arrow">∧</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
